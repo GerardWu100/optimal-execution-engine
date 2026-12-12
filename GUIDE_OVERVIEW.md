@@ -66,18 +66,20 @@ splits, and then shows one small bridge into execution urgency.
   ClickHouse.
 - **Interpretability over complexity**: simple baselines and explicit linear
   model instead of heavy machine-learning frameworks.
-- **Compact execution bridge**: one forecast input influences one execution
-  parameter, avoiding platform scope creep.
+- **Forecast comparison**: varying one execution parameter makes it easier to
+  isolate the effect of the volatility forecast.
 
-## Boundaries and Limitations
+## What the current demo covers
 
 - Tracked demo payload covers only the first hour, not a full regular-hours day.
 - Its deterministic construction makes opening and later returns almost
   perfectly collinear, so model errors do not measure real market skill.
 - The VWAP schedule uses realized later-window volumes and is an oracle benchmark.
-- No order-book microstructure or queue-position modeling.
-- No multi-asset coupling or portfolio-level execution optimization.
-- No hyperparameter search or deep-learning models.
+- The demo models each asset separately with bar data. It cannot measure
+  order-book dynamics or queue position from those bars.
+- The demo uses fixed model settings. Compare new models or portfolio rules
+  with the existing baselines on the same held-out periods. If tuning a model,
+  select its settings using only data available before each forecast.
 
 ## Where To Drill Down Next
 
